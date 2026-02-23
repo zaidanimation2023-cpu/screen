@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaid Studio - 3D Viewer</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+
+    <style>
+        /* تنسيق CSS حديث يعتمد على نظام البطاقات ومتوافق مع الهواتف */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        /* حاوية الموديل ثلاثي الأبعاد */
+        model-viewer {
+            width: 100%;
+            height: 450px;
+            background-color: #f8f9fa;
+            --poster-color: transparent;
+        }
+
+        .footer {
+            padding: 15px;
+            text-align: center;
+            background: #fcfcfc;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* زر الواقع المعزز AR للهواتف */
+        .ar-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="header">
+            <h1>معاينة (billdboard.glb)</h1>
+        </div>
+
+        <model-viewer 
+            src="billdboard.glb" 
+            ar 
+            ar-modes="webxr scene-viewer quick-look" 
+            camera-controls 
+            auto-rotate 
+            shadow-intensity="1.5" 
+            shadow-softness="1"
+            exposure="1.2"
+            alt="3D Model: billdboard">
+            
+            <button slot="ar-button" class="ar-button">
+                عرض في واقعك المعزز (AR) 📱
+            </button>
+        </model-viewer>
+
+        <div class="footer">
+            تم التطوير بواسطة <strong>Zaid Studio</strong>
+        </div>
+    </div>
+
+</body>
+</html>
